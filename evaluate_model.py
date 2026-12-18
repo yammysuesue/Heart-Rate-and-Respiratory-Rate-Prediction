@@ -106,6 +106,8 @@ def evaluate_trained_model(model_path, data_paths=None, results_dir=None,
         
         if data_paths is None:
             data_paths = config.get('data_paths', None)
+            if data_paths and not all(os.path.isfile(p) for p in data_paths):
+                data_paths = [os.path.join('data', os.path.basename(p)) for p in data_paths]
     else:
         # Default values
         use_separate_heads = True
@@ -120,7 +122,7 @@ def evaluate_trained_model(model_path, data_paths=None, results_dir=None,
     
     # Default to four datasets if not provided
     if data_paths is None:
-        default_data_dir = "/home/ghosn/Project/csee8300_3/data"
+        default_data_dir = "data"
         data_paths = [
             os.path.join(default_data_dir, "dataset_constant_ibi_constant_wa.npy"),
             os.path.join(default_data_dir, "dataset_constant_ibi_dynamic_wa.npy"),

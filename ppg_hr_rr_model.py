@@ -651,10 +651,10 @@ if __name__ == "__main__":
     
     # Configuration - combine multiple datasets
     DATA_PATHS = [
-        "/home/ghosn/Project/csee8300_3/data/dataset_constant_ibi_constant_wa.npy",
-        "/home/ghosn/Project/csee8300_3/data/dataset_constant_ibi_dynamic_wa.npy",
-        "/home/ghosn/Project/csee8300_3/data/dataset_dynamic_ibi_constant_wa.npy",
-        "/home/ghosn/Project/csee8300_3/data/dataset_dynamic_ibi_dynamic_wa.npy"
+        "data/dataset_constant_ibi_constant_wa.npy",
+        "data/dataset_constant_ibi_dynamic_wa.npy",
+        "data/dataset_dynamic_ibi_constant_wa.npy",
+        "data/dataset_dynamic_ibi_dynamic_wa.npy"
     ]
     BATCH_SIZE = 64
     NUM_EPOCHS = 100

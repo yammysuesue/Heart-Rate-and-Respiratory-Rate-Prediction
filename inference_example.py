@@ -66,22 +66,22 @@ def predict_hr_rr(model_path, signal, apply_filter=True, sampling_rate=100,
 if __name__ == "__main__":
     # Example usage
     # Load a sample signal from your data
-    data = np.load("/home/ghosn/Project/csee8300_3/data/dataset_constant_ibi_constant_wa.npy")
+    data = np.load("data/dataset_constant_ibi_constant_wa.npy")
     sample_signal = data[0, :1000]  # First 1000 points (10 seconds of PPG)
     true_hr = data[0, -5]
     true_rr = data[0, -4]
     
     print(f"Sample signal shape: {sample_signal.shape}")
     print(f"True HR: {true_hr:.2f} bpm")
-    print(f"True RR: {true_rr:.2f} bpm")
+    print(f"True RR: {true_rr:.2f} breaths/min")
     
     # Predict (assuming model is trained and saved)
     try:
         hr_pred, rr_pred = predict_hr_rr('best_model.pth', sample_signal)
         print(f"\nPredicted HR: {hr_pred:.2f} bpm")
-        print(f"Predicted RR: {rr_pred:.2f} bpm")
+        print(f"Predicted RR: {rr_pred:.2f} breaths/min")
         print(f"\nHR Error: {abs(hr_pred - true_hr):.2f} bpm")
-        print(f"RR Error: {abs(rr_pred - true_rr):.2f} bpm")
+        print(f"RR Error: {abs(rr_pred - true_rr):.2f} breaths/min")
     except FileNotFoundError:
         print("\nModel file not found. Please train the model first using ppg_hr_rr_model.py")
 

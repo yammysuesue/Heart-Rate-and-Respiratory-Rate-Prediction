@@ -1,8 +1,20 @@
 # Estimating heart and respiratory rates from PPG
 
-**One 10-second pulse waveform, two predictions.** A PyTorch model combines features learned by a 1D convolutional network with signal measurements such as peak-to-peak amplitude and spectral bandwidth. Separate regression heads estimate heart rate and respiratory rate.
+**Individual project · One 10-second pulse waveform, two predictions.** A PyTorch model combines features learned by a 1D convolutional network with signal measurements such as peak-to-peak amplitude and spectral bandwidth. Separate regression heads estimate heart rate and respiratory rate.
 
 [Model and training](ppg_hr_rr_model.py) · [Evaluation](evaluate_model.py) · [Saved metrics](results/20251201_191821/evaluation_results.json) · [Training configuration](results/20251201_191821/training_config.json)
+
+## From waveform to predictions
+
+```mermaid
+flowchart LR
+  A[Filtered PPG] --> B[1D CNN]
+  A --> C[18 signal features]
+  B --> D[Feature fusion]
+  C --> D
+  D --> E[Heart rate]
+  D --> F[Respiratory rate]
+```
 
 ## Test results
 
@@ -11,7 +23,7 @@
 | Heart rate | 0.63 beats/min | 1.36 beats/min | 2.00% |
 | Respiratory rate | 0.15 breaths/min | 0.32 breaths/min | 1.99% |
 
-The four datasets vary inter-beat interval and waveform amplitude independently. The training script pools 96,000 windows and randomly assigns 60% to training, 20% to validation and 20% to testing. The reported errors describe the **19,200 held-out windows**. This split does not establish performance on unseen participants or devices.
+I obtained the simulated signals from Kaggle. The original listing could not be identified, so the file names and input layout below document the available provenance. The four datasets vary inter-beat interval and waveform amplitude independently. The training script pools 96,000 windows and randomly assigns 60% to training, 20% to validation and 20% to testing. The reported errors describe the **19,200 held-out windows**. This split does not establish performance on unseen participants or devices.
 
 ## How well do predictions agree with the reference?
 
@@ -32,7 +44,7 @@ The model has **182,466 trainable parameters**. See the [training curves](result
 
 ## Use the saved model
 
-From the repository root, install PyTorch, NumPy, SciPy, scikit-learn and Matplotlib. Supply a one-dimensional NumPy file containing 1,000 raw PPG samples at 100 Hz.
+From the repository root, run `python -m pip install -r requirements.txt`. Supply a one-dimensional NumPy file containing 1,000 raw PPG samples at 100 Hz.
 
 ```python
 import numpy as np
@@ -56,7 +68,7 @@ python evaluate_model.py --model_path results/20251201_191821/best_model.pth \
   data/dataset_dynamic_ibi_dynamic_wa.npy --no_save
 ```
 
-To retrain, update `DATA_PATHS` in [ppg_hr_rr_model.py](ppg_hr_rr_model.py) to your local paths before running the script.
+To retrain from the repository root, place the four files under `data/` in the layout above and run `python ppg_hr_rr_model.py`. The example below the `predict_hr_rr` function also expects the first dataset in that directory.
 
 ## Further validation
 
